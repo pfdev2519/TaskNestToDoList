@@ -9,7 +9,7 @@ Stay organized, boost productivity, and manage your daily tasks with ease.
 
 ## Features
 
-- Add,edit and delete tasks
+- Add and delete tasks
 - Mark tasks as completed
 - Responsive design (works on desktop & mobile)
 - Minimal and clean UI
@@ -26,7 +26,7 @@ Stay organized, boost productivity, and manage your daily tasks with ease.
 
 ## Live Preview
 
-## [TaskNet](https://html-preview.github.io/?url=https://github.com/pfdev2519/TaskNest/blob/main/src/index.html)
+## [TaskNet](https://html-preview.github.io/?url=https://github.com/pfdev2519/TaskNestToDoList/blob/main/src/index.html)
 
 ## Screenshots
 
@@ -53,7 +53,8 @@ cd tasknest
 
 ## Roadmap
 
-- [ ] Store tasks in local storage (persists after reload)
+- [x] Store tasks in local storage (persists after reload)
+- [ ] Edit tasks
 - [ ] Export list
 - [ ] Task categories (Work, Personal, Shopping, etc.)
 - [ ] Search & filter tasks
@@ -61,22 +62,6 @@ cd tasknest
 - [ ] Drag & drop task reordering
 
   ***
-
-## Contributing
-
-Contributions are welcome!
-
-1. Fork the repo
-
-2. Create a new branch (git checkout -b feature-xyz)
-
-3. Commit changes (git commit -m "Added xyz")
-
-4. Push (git push origin feature-xyz)
-
-Open a Pull Request
-
----
 
 ## License
 
