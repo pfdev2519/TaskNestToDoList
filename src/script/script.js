@@ -3,7 +3,6 @@ const itemsArray = localStorage.getItem("items")
   : [];
 console.log(itemsArray);
 
-// Display date
 function displayDate() {
   let date = new Date();
   date = date.toString().split(" ");
@@ -11,7 +10,6 @@ function displayDate() {
     `${date[0]}, ${date[1]} ${date[2]}`;
 }
 
-// Display tasks stored in localStorage
 function displayItems() {
   const taskContainer = document.querySelector(".tasks-list-cont");
   taskContainer.innerHTML = "";
@@ -22,7 +20,6 @@ function displayItems() {
   });
 }
 
-// Create task element
 function createTaskElement(taskValue, index) {
   const taskDiv = document.createElement("div");
   taskDiv.classList.add("tasks-list");
@@ -60,19 +57,26 @@ function createTaskElement(taskValue, index) {
   return taskDiv;
 }
 
+function loader() {
+  let loadTime = setTimeout(showPage, 3000);
+}
+function showPage() {
+  document.getElementById("loader-wrapper").style.display = "none";
+  document.getElementById("main-content").style.display = "block";
+}
+
 window.onload = function () {
   displayDate();
   displayItems();
+  loader();
 };
 
-// Tasks menu event listener
 const menuBar = document.querySelector(".cont-menu-bar");
-menuBar.addEventListener("click", (e) => {
+(menuBar.addEventListener("click", (e) => {
   const taskNames = document.querySelectorAll(".task-name");
   const taskItem = document.querySelector(".tasks-list");
   const taskIndex = Array.from(taskContainer.children).indexOf(taskItem);
 
-  // Mark all as completed
   if (e.target.closest(".mark-done")) {
     taskNames.forEach((task) => {
       task.classList.add("completed");
@@ -85,7 +89,6 @@ menuBar.addEventListener("click", (e) => {
     console.log(itemsArray);
   }
 
-  // Delete all completed
   if (e.target.closest(".delete-done")) {
     taskNames.forEach((task) => {
       if (task.classList.contains("completed")) {
@@ -99,7 +102,6 @@ menuBar.addEventListener("click", (e) => {
     });
   }
 
-  // Delete all
   if (e.target.closest(".delete-all")) {
     localStorage.removeItem("items");
     taskNames.forEach((task) => {
@@ -107,15 +109,10 @@ menuBar.addEventListener("click", (e) => {
       taskItem.remove();
     });
   }
-  // NOTE: need to add export as pdf,txt and md feature
-  //
-  // Dropdown
-  // toggle between hiding and showing the dropdown content
   if (e.target.closest(".dropdown-btn")) {
     document.getElementById("dropdown-list").classList.toggle("show");
   }
 }),
-  // Close dropdown when clicked outside
   (window.onclick = function (e) {
     if (!e.target.matches(".dropdown-btn")) {
       let dropdowns = document.getElementsByClassName("dropdown-list");
@@ -129,21 +126,15 @@ menuBar.addEventListener("click", (e) => {
         }
       }
     }
-  });
+  }));
 
-// Tasks container event listener
 const taskContainer = document.querySelector(".tasks-list-cont");
-taskContainer.addEventListener("click", (e) => {
+(taskContainer.addEventListener("click", (e) => {
   const taskItem = e.target.closest(".tasks-list");
   if (!taskItem) return;
 
   const taskIndex = Array.from(taskContainer.children).indexOf(taskItem);
-  // NOTE: add feature: edit note
-  // Edit note
-  //
-  //
 
-  //Move task up the list
   if (e.target.closest(".btn-up") && taskIndex > 0) {
     const previousTask = taskItem.previousElementSibling;
 
@@ -154,7 +145,6 @@ taskContainer.addEventListener("click", (e) => {
     localStorage.setItem("items", JSON.stringify(itemsArray));
   }
 
-  // Move task down the list
   if (
     e.target.closest(".btn-down") &&
     taskIndex < taskContainer.children.length - 1
@@ -168,24 +158,20 @@ taskContainer.addEventListener("click", (e) => {
     localStorage.setItem("items", JSON.stringify(itemsArray));
   }
 
-  // Delete single task
   if (e.target.closest(".btn-del")) {
     itemsArray.splice(taskIndex, 1);
     localStorage.setItem("items", JSON.stringify(itemsArray));
     taskItem.remove();
   }
 
-  //  Mark single task as completed
   if (e.target.classList.contains("task-name")) {
     e.target.classList.toggle("completed");
     const taskIndex = Array.from(taskContainer.children).indexOf(taskItem);
     itemsArray[taskIndex].completed = !itemsArray[taskIndex].completed;
 
-    // Save the updated items array back to localStorage
     localStorage.setItem("items", JSON.stringify(itemsArray));
   }
 }),
-  // Add new task
   (document.querySelector("#add").onclick = function () {
     const taskValue = document.querySelector(".tasks-input").value.trim();
     if (!taskValue) {
@@ -194,15 +180,13 @@ taskContainer.addEventListener("click", (e) => {
     }
 
     const newTask = { text: taskValue, completed: false };
-    // Store new item in the localStorage
     itemsArray.push(newTask);
     localStorage.setItem("items", JSON.stringify(itemsArray));
 
     displayItems();
 
-    //Clear input field after add task
     document.querySelector(".tasks-input").value = "";
-  });
+  }));
 
 const toggleBtn = document.getElementById("toggle-btn");
 
@@ -221,10 +205,3 @@ let darkMode = localStorage.getItem("dark-mode");
 if (darkMode === "enabled") {
   enableDarkMode();
 }
-
-//TODO:
-//create a custom alert
-function closeCustomAlert() {
-  document.getElementById("customAlert").classList.add("hide-alert");
-}
-//

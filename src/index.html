@@ -22,92 +22,97 @@
     />
     <title>ToDoList</title>
   </head>
-  <body>
-    <header>
-      <div class="header-wrapper">
-        <h1 class="text-xl">TaskNest <span class="tick-sign">✔</span></h1>
-        <div id="toggle-btn" class="toggle-btn">
-          <i class="nf nf-oct-moon dark-on" onclick="enableDarkMode()"> </i>
-          <i class="nf nf-md-slash_forward"></i>
-          <i class="nf nf-oct-sun dark-off" onclick="disableDarkMode()"></i>
-        </div>
-      </div>
-      <p class="subheader">
-        your clean and intuitive to-do list
-        <span class="no-wrap">app designed to help you stay</span>
-      </p>
+  <body class="main-container">
+    <div id="loader-wrapper">
+      <div id="loader" class="loader"></div>
+    </div>
 
-      <p class="subheader">
-        focused
-        <span class="tick-sign">✔</span><br />
-        productive <span class="tick-sign">✔</span> <br />
-        in control <span class="tick-sign">✔</span><br />
-      </p>
-    </header>
-    <hr class="line" />
-    <main>
-      <section class="cont-menu-bar">
-        <section class="input-header">
-          <h1><span id="date" class="text-xl"></span></h1>
+    <div id="main-content">
+      <header>
+        <div class="header-wrapper">
+          <h1 class="text-xl">TaskNest <span class="tick-sign">✔</span></h1>
+          <div id="toggle-btn" class="toggle-btn">
+            <i class="nf nf-oct-moon dark-on" onclick="enableDarkMode()"> </i>
+            <i class="nf nf-md-slash_forward"></i>
+            <i class="nf nf-oct-sun dark-off" onclick="disableDarkMode()"></i>
+          </div>
+        </div>
+        <p class="subheader">
+          your clean and intuitive to-do list
+          <span class="no-wrap">app designed to help you stay</span>
+        </p>
+
+        <p class="subheader">
+          focused
+          <span class="tick-sign">✔</span><br />
+          productive <span class="tick-sign">✔</span> <br />
+          in control <span class="tick-sign">✔</span><br />
+        </p>
+      </header>
+      <hr class="line" />
+      <main>
+        <section class="cont-menu-bar">
+          <section class="input-header">
+            <h1><span id="date" class="text-xl"></span></h1>
+          </section>
+          <nav class="menu-bar">
+            <ul>
+              <li class="mark-done menu-bar-item" id="mark-done">All Done</li>
+              <li class="delete-done menu-bar-item" id="delete-done">
+                Delete Done
+              </li>
+              <li class="delete-all menu-bar-item">Delete All</li>
+              <!-- TODO: add js to export list -->
+              <li class="dropdown-btn export-menu">
+                Export ...
+                <ul id="dropdown-list" class="dropdown-list">
+                  <li>
+                    <i class="nf nf-seti-pdf"></i>
+                    Export as PDF
+                  </li>
+                  <li>
+                    <i class="nf nf-cod-markdown"></i>
+                    Export as markdown
+                  </li>
+                  <li>
+                    <i class="nf nf-cod-file"></i>
+                    Export as txt
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
         </section>
-        <nav class="menu-bar">
-          <ul>
-            <li class="mark-done menu-bar-item" id="mark-done">All Done</li>
-            <li class="delete-done menu-bar-item" id="delete-done">
-              Delete Done
-            </li>
-            <li class="delete-all menu-bar-item">Delete All</li>
-            <!-- TODO: add js to export list -->
-            <li class="dropdown-btn export-menu">
-              Export ...
-              <ul id="dropdown-list" class="dropdown-list">
-                <li>
-                  <i class="nf nf-seti-pdf"></i>
-                  Export as PDF
-                </li>
-                <li>
-                  <i class="nf nf-cod-markdown"></i>
-                  Export as markdown
-                </li>
-                <li>
-                  <i class="nf nf-cod-file"></i>
-                  Export as txt
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </nav>
+
+        <div class="tasks-main-box" id="tasks">
+          <div class="input-wrapper">
+            <input
+              class="tasks-input"
+              id="tasks-input"
+              type="text"
+              placeholder="Add new task"
+            />
+            <button class="btn-add" id="add">
+              <i class="nf add-task nf-fa-plus_circle"></i>
+            </button>
+          </div>
+          <div class="tasks-list-cont"></div>
+        </div>
+      </main>
+
+      <section id="customAlert" class="custom-alert">
+        <div class="alert-content">
+          <i class="close-btn nf nf-fa-close" onclick="closeCustomAlert()"></i>
+          <p id="alertMessage">This is a default message.</p>
+          <button class="okay-btn" onclick="closeCustomAlert()">Okay</button>
+        </div>
       </section>
 
-      <div class="tasks-main-box" id="tasks">
-        <div class="input-wrapper">
-          <input
-            class="tasks-input"
-            id="tasks-input"
-            type="text"
-            placeholder="Add new task"
-          />
-          <button class="btn-add" id="add">
-            <i class="nf add-task nf-fa-plus_circle"></i>
-          </button>
-        </div>
-        <div class="tasks-list-cont"></div>
-      </div>
-    </main>
-    <!-- TODO: add js to custom alert -->
+      <footer>
+        <p class="font-mid">&copy; 2025 TaskNest</p>
+      </footer>
+    </div>
 
-    <!-- Custom Alert -->
-    <section id="customAlert" class="custom-alert">
-      <div class="alert-content">
-        <i class="close-btn nf nf-fa-close" onclick="closeCustomAlert()"></i>
-        <p id="alertMessage">This is a default message.</p>
-        <button class="okay-btn" onclick="closeCustomAlert()">Okay</button>
-      </div>
-    </section>
-
-    <footer>
-      <p class="font-mid">&copy; 2025 TaskNest</p>
-    </footer>
     <script src="script/script.js"></script>
   </body>
 </html>

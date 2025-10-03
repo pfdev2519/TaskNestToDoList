@@ -1,4 +1,3 @@
-/*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */
 @import "https://www.nerdfonts.com/assets/css/webfont.css";
 * {
   box-sizing: border-box;
@@ -151,7 +150,6 @@ template {
 [hidden] {
   display: none;
 }
-/* =================== */
 :root {
   --black: #0a0908;
   --black80: #0a090880;
@@ -170,7 +168,6 @@ template {
   --lavender-blush: #eee2e8;
   --normal-transition: all 0.35s ease 0s;
 
-  /*  */
   --bg: linear-gradient(
     45deg,
     rgba(205, 240, 254, 1) 0%,
@@ -207,7 +204,49 @@ template {
   font-style: normal;
 }
 
-/* HEADER */
+.loader-wrapper {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  margin: 0 auto;
+}
+.loader {
+  width: 50px;
+  aspect-ratio: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  border-radius: 50%;
+  background:
+    linear-gradient(0deg, rgb(0 0 0/50%) 30%, #0000 0 70%, rgb(0 0 0/100%) 0)
+      50%/8% 100%,
+    linear-gradient(90deg, rgb(0 0 0/25%) 30%, #0000 0 70%, rgb(0 0 0/75%) 0)
+      50%/100% 8%;
+  background-repeat: no-repeat;
+  animation: l23 1s infinite steps(12);
+}
+.loader::before,
+.loader::after {
+  content: "";
+  grid-area: 1/1;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.915;
+  transform: rotate(30deg);
+}
+.loader::after {
+  opacity: 0.83;
+  transform: rotate(60deg);
+}
+@keyframes l23 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+#main-content {
+  display: none;
+}
 header {
   background: transparent;
   padding: 15px;
@@ -215,7 +254,6 @@ header {
   display: flex;
   flex-direction: column;
 }
-/* MAIN */
 main {
   min-height: 55vh;
   display: flex;
@@ -224,7 +262,6 @@ main {
   justify-content: start;
   gap: 20px;
 }
-/* FOOTER */
 footer {
   background: transparent;
   padding: 15px;
@@ -264,7 +301,6 @@ input {
   margin: 20px auto;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
-/* Dark/Light mode button */
 .toggle-btn {
   position: absolute;
   top: 0;
@@ -286,7 +322,6 @@ input {
   color: var(--green);
 }
 
-/* Menu Bar */
 .cont-menu-bar {
   display: flex;
   gap: 40px;
@@ -316,7 +351,6 @@ input {
   border-radius: 10px;
   box-shadow: var(--box-shadow);
 }
-/* menu bar item Export */
 .export-menu {
   display: none;
 }
@@ -351,7 +385,6 @@ input {
 .nf-seti-pdf {
   margin-right: 8px;
 }
-/* Tasks */
 
 .tasks-main-box {
   border: 2px solid var(--accent-color);
@@ -443,7 +476,6 @@ input {
   font-size: 1.4rem;
 }
 
-/* Task item*/
 .del-task {
   font-size: 0.95rem;
   color: var(--text-color);
@@ -480,9 +512,7 @@ input {
 .edit-task:active {
   font-size: 0.9rem;
 }
-/* Edit task submenu */
 
-/*  */
 .btn-add {
   position: absolute;
   transform: translateY(-50%);
@@ -554,7 +584,6 @@ input {
   align-self: center;
 }
 
-/* Dark Mode */
 .dark-mode {
   --black: #f5f5f5ff;
   --black80: #f5f5f580;
@@ -591,8 +620,6 @@ input {
   );
   --box-shadow: rgba(0, 0, 0, 0.6) 0px 8px 20px;
 }
-
-/* Media Query to add a breakpoint at 800px */
 
 @media only screen and (max-width: 800px) {
   .tasks-main-box {
